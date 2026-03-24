@@ -1,0 +1,10 @@
+{
+  "disabledMcpjsonServers": [
+    "github"
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(python3 /Users/qishen-zhen/.claude/skills/skill-creator/scripts/init_skill.py bedrock-key-rotate --path /Users/qishen-zhen/.claude/skills)"
+    ]
+  }
+}

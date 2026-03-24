@@ -1,0 +1,21 @@
+services:
+  bedrock-proxy:
+    build: .
+    ports:
+      - "${PORT:-4000}:4000"
+    environment:
+      # 认证 (二选一)
+      # 方式一
+      - AWS_BEARER_TOKEN_BEDROCK=${AWS_BEARER_TOKEN_BEDROCK:-}
+      # 方式二
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      # 区域
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-us-east-1}
+      # 代理
+      - API_KEY=${API_KEY:-}
+      - WORKERS=${WORKERS:-10}
+    volumes:
+      - ./models.yaml:/app/models.yaml:ro
+    restart: unless-stopped
